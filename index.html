@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="design.css?v=9" />
   <script>
     (function () {
       var saved; try { saved = localStorage.getItem('jdkcube-theme'); } catch (_) {}
@@ -28,11 +29,19 @@
 
     <!-- compact hero -->
     <header class="dash-hero">
+      <div class="hero-copy">
       <img class="site-logo" src="assets/logo.png" alt="" width="64" height="64" />
       <span class="dash-eyebrow">hey, i'm</span>
       <h1 class="dash-title">JDKCube</h1>
       <p class="dash-desc">httyd · hollow knight · scuba · linux · games</p>
-    </header>
+    </div>
+
+      <section class="audio-player" id="musicWidget" aria-label="Background music player">
+        <div class="player-heading"><span>soundtrack</span><span id="musicStatus" role="status">paused</span></div>
+        <div class="player-track"><span class="record-art" aria-hidden="true"><span></span></span><div><h2>Romantic Flight</h2><p>From How to Train Your Dragon · John Powell</p></div></div>
+        <div class="player-timeline"><input type="range" id="musicSeek" min="0" max="100" value="0" step="0.1" aria-label="Playback position" disabled /><div class="player-times"><span id="musicCurrent">0:00</span><span id="musicDuration">--:--</span></div></div>
+        <div class="player-controls"><button id="musicPauseBtn" class="player-play" type="button" aria-label="Play music"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="play-symbol" d="M7 4v16l13-8Z"/><path class="pause-symbol" d="M5 4h5v16H5Zm9 0h5v16h-5Z" hidden/></svg><span id="musicPlayLabel">Play</span></button><button id="musicMute" type="button" aria-label="Mute music" aria-pressed="false">Mute</button><label class="player-volume">Volume<input type="range" id="volumeSlider" min="0" max="100" value="40" aria-label="Volume" /></label></div>
+      </section></header>
 
     <!-- tile grid -->
     <div class="tile-grid">
@@ -51,7 +60,7 @@
         <!-- MINECRAFT LAUNCH TILE -->
         <a class="tile tile-launch tile-mc-launch" href="https://judokacube.github.io/jdkcraft">
           <div class="tile-spotlight" aria-hidden="true"></div>
-          <div class="tile-launch-icon">🧊</div>
+          <div class="tile-launch-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9"/></svg></div>
           <div class="tile-launch-text">
             <h3>Minecraft</h3>
           </div>
@@ -63,7 +72,7 @@
         <!-- ABOUT LAUNCH TILE -->
         <button class="tile tile-launch tile-about-launch" id="openAbout" aria-haspopup="dialog">
           <div class="tile-spotlight" aria-hidden="true"></div>
-          <div class="tile-launch-icon">🐉</div>
+          <div class="tile-launch-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg></div>
           <div class="tile-launch-text">
             <h3>About Me</h3>
             <p>httyd, hollow knight and more.</p>
@@ -426,7 +435,7 @@
         <div class="interests-list">
 
           <div class="interest-row">
-            <span class="interest-icon">🐉</span>
+            <span class="interest-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3V4Zm18 0h-6a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h6V4Z"/></svg></span>
             <div class="interest-body">
               <h3>How to Train Your Dragon</h3>
               <p>triple stryke, death song, storm cutter and speed stingers are the best dragons oat</p>
@@ -434,7 +443,7 @@
           </div>
 
           <div class="interest-row">
-            <span class="interest-icon">🐛</span>
+            <span class="interest-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3V4Zm18 0h-6a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h6V4Z"/></svg></span>
             <div class="interest-body">
               <h3>Hollow Knight</h3>
               <p>109% game completion and path of pain done, dont ask how long this took</p>
@@ -442,7 +451,7 @@
           </div>
 
           <div class="interest-row">
-            <span class="interest-icon">🤿</span>
+            <span class="interest-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3V4Zm18 0h-6a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h6V4Z"/></svg></span>
             <div class="interest-body">
               <h3>Scuba diving</h3>
               <p>love scuba so much, and the animals are amazing</p>
@@ -450,7 +459,7 @@
           </div>
 
           <div class="interest-row">
-            <span class="interest-icon">⛏️</span>
+            <span class="interest-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3V4Zm18 0h-6a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h6V4Z"/></svg></span>
             <div class="interest-body">
               <h3>Minecraft</h3>
               <p>been playing since 1.16 will never get tired of it</p>
@@ -458,7 +467,7 @@
           </div>
 
           <div class="interest-row">
-            <span class="interest-icon">🐧</span>
+            <span class="interest-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3V4Zm18 0h-6a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h6V4Z"/></svg></span>
             <div class="interest-body">
               <h3>Linux</h3>
               <p>i use arch btw :)</p>
@@ -534,41 +543,12 @@
   </div>
 
   <!-- ░░ MUSIC PLAYER ░░ -->
-  <audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
-
-  <div class="music-widget" id="musicWidget" aria-label="Background music controls">
-    <button class="music-btn" id="musicBtn" aria-label="Toggle music / show volume">
-      <span class="music-icon">♪</span>
-    </button>
-    <div class="music-panel" id="musicPanel" role="tooltip">
-      <div class="music-controls-row">
-        <button class="music-pause-btn" id="musicPauseBtn" aria-label="Pause music">
-          <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-            <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/>
-            <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>
-          </svg>
-          <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-            <path d="M7 4.5v15l13-7.5z" fill="currentColor"/>
-          </svg>
-        </button>
-        <input
-          type="range"
-          class="music-slider"
-          id="volumeSlider"
-          min="0"
-          max="100"
-          value="40"
-          aria-label="Volume"
-        />
-      </div>
-      <p class="music-label">Romantic Flight<br /><span>From How to Train Your Dragon · John Powell</span></p>
-    </div>
-  </div>
+  <audio id="bgMusic" src="assets/music.mp3" loop preload="metadata"></audio>
 
   <!-- ░░ THEME TOGGLE ░░ -->
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle light / dark mode">
-    <span class="theme-icon theme-icon-moon">🌙</span>
-    <span class="theme-icon theme-icon-sun">☀️</span>
+    <span class="theme-icon theme-icon-moon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></span>
+    <span class="theme-icon theme-icon-sun"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span>
   </button>
 
   <!-- ░░ EASTER EGG ░░ -->
@@ -577,6 +557,6 @@
     <img src="assets/pfp.jpg" alt="" class="easter-egg-img" />
   </a>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

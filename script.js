@@ -28,9 +28,6 @@ function setupModal(openBtnId, modalId, closeBtnId, onFirstOpen) {
     document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
 
-    // close music volume panel if it's open, so nothing visually overlaps
-    const musicWidget = document.getElementById('musicWidget');
-    if (musicWidget) musicWidget.classList.remove('open');
 
     if (!openedOnce && typeof onFirstOpen === 'function') {
       openedOnce = true;
@@ -306,78 +303,80 @@ try {
 })();
 } catch (e) { console.error('theme toggle setup failed:', e); }
 
-/* ── Music player ── */
+/* ── Inline soundtrack player ── */
 try {
 (function () {
-  const audio   = document.getElementById('bgMusic');
-  const widget  = document.getElementById('musicWidget');
-  const btn     = document.getElementById('musicBtn');
-  const panel   = document.getElementById('musicPanel');
-  const slider  = document.getElementById('volumeSlider');
-  const pauseBtn = document.getElementById('musicPauseBtn');
-
-  let playing = false;
-
-
-  // Set initial volume
-  audio.volume = slider.value / 100;
-  updateSliderFill();
-
-  // Toggle panel open/close on button click
-  btn.addEventListener('click', () => {
-    if (!widget.classList.contains('open')) {
-      widget.classList.add('open');
-
-      // Start music on first interaction (browser autoplay policy)
-      if (audio.paused) {
-        audio.play().then(() => {
-          playing = true;
-          btn.classList.add('playing');
-          if (pauseBtn) pauseBtn.classList.remove('paused');
-        }).catch(() => {});
-      }
-    } else {
-      widget.classList.remove('open');
+  const audio = document.getElementById('bgMusic');
+  const play = document.getElementById('musicPauseBtn');
+  const playLabel = document.getElementById('musicPlayLabel');
+  const mute = document.getElementById('musicMute');
+  const volume = document.getElementById('volumeSlider');
+  const seek = document.getElementById('musicSeek');
+  const current = document.getElementById('musicCurrent');
+  const duration = document.getElementById('musicDuration');
+  const status = document.getElementById('musicStatus');
+  if (!audio || !play) return;
+  const formatTime = seconds => {
+    if (!Number.isFinite(seconds)) return '--:--';
+    const whole = Math.max(0, Math.floor(seconds));
+    return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+  };
+  const syncPlayback = () => {
+    const playing = !audio.paused;
+    play.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+    playLabel.textContent = playing ? 'Pause' : 'Play';
+    play.querySelector('.play-symbol').toggleAttribute('hidden', playing);
+    play.querySelector('.pause-symbol').toggleAttribute('hidden', !playing);
+    status.textContent = playing ? 'playing' : 'paused';
+  };
+  const syncTime = () => {
+    const ready = Number.isFinite(audio.duration) && audio.duration > 0;
+    seek.disabled = !ready;
+    if (ready) {
+      seek.max = audio.duration;
+      seek.value = audio.currentTime;
     }
+    current.textContent = formatTime(audio.currentTime);
+    duration.textContent = formatTime(audio.duration);
+    seek.setAttribute('aria-valuetext', `${current.textContent} of ${duration.textContent}`);
+  };
+  const syncVolume = () => {
+    const silent = audio.muted || audio.volume === 0;
+    mute.textContent = silent ? 'Unmute' : 'Mute';
+    mute.setAttribute('aria-label', silent ? 'Unmute music' : 'Mute music');
+    mute.setAttribute('aria-pressed', String(silent));
+    volume.value = Math.round(audio.volume * 100);
+  };
+  audio.volume = Number(volume.value) / 100;
+  play.addEventListener('click', async () => {
+    if (!audio.paused) { audio.pause(); return; }
+    play.disabled = true;
+    status.textContent = 'loading…';
+    try { await audio.play(); }
+    catch (_) { status.textContent = 'unable to play — try again'; }
+    finally { play.disabled = false; }
   });
-
-  // Close panel when clicking outside
-  document.addEventListener('click', e => {
-    if (!widget.contains(e.target) && widget.classList.contains('open')) {
-      widget.classList.remove('open');
-    }
+  mute.addEventListener('click', () => {
+    if (audio.volume === 0) { audio.volume = 0.4; audio.muted = false; }
+    else audio.muted = !audio.muted;
   });
-
-  // Play / pause button inside the panel
-  if (pauseBtn) {
-    pauseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (playing) {
-        audio.pause();
-        playing = false;
-        btn.classList.remove('playing');
-        pauseBtn.classList.add('paused');
-        pauseBtn.setAttribute('aria-label', 'Play music');
-      } else {
-        audio.play().then(() => {
-          playing = true;
-          btn.classList.add('playing');
-          pauseBtn.classList.remove('paused');
-          pauseBtn.setAttribute('aria-label', 'Pause music');
-        }).catch(() => {});
-      }
-    });
-  }
-
-  // Volume slider
-  slider.addEventListener('input', () => {
-    audio.volume = slider.value / 100;
-    updateSliderFill();
+  volume.addEventListener('input', () => {
+    audio.volume = Number(volume.value) / 100;
+    audio.muted = false;
   });
-
-  function updateSliderFill() {
-    slider.style.setProperty('--val', slider.value + '%');
-  }
+  seek.addEventListener('input', () => {
+    if (Number.isFinite(audio.duration)) audio.currentTime = Number(seek.value);
+    syncTime();
+  });
+  audio.addEventListener('play', syncPlayback);
+  audio.addEventListener('pause', syncPlayback);
+  audio.addEventListener('ended', syncPlayback);
+  audio.addEventListener('timeupdate', syncTime);
+  audio.addEventListener('loadedmetadata', syncTime);
+  audio.addEventListener('durationchange', syncTime);
+  audio.addEventListener('volumechange', syncVolume);
+  audio.addEventListener('error', () => { status.textContent = 'audio unavailable'; });
+  syncPlayback(); syncTime(); syncVolume();
 })();
 } catch (e) { console.error('music player setup failed:', e); }
 
