@@ -67,6 +67,7 @@ try {
     if (typeof initPyodideTerminal === 'function') initPyodideTerminal();
   });
   setupModal('openDiscord', 'discordModal', 'closeDiscord');
+  document.getElementById('openDiscordHero')?.addEventListener('click', () => document.getElementById('openDiscord').click());
   setupModal('openAbout', 'aboutModal', 'closeAbout');
   setupModal('openSpecs', 'specsModal', 'closeSpecs');
 } catch (e) { console.error('modal setup failed:', e); }
@@ -236,53 +237,6 @@ builtins.help = _browser_help
 })();
 } catch (e) { console.error('terminal setup failed:', e); }
 
-/* ── Per-tile spotlight + subtle 3D tilt ── */
-try {
-(function () {
-  if (window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return;
-  const tiles = document.querySelectorAll('.tile');
-  const MAX_TILT = 4; // degrees, kept subtle
-
-  tiles.forEach((tile) => {
-    let rect = null;
-    let pending = null;
-
-    tile.addEventListener('mouseenter', () => {
-      rect = tile.getBoundingClientRect();
-      tile.classList.remove('tile-resetting');
-    });
-
-    tile.addEventListener('mousemove', (e) => {
-      if (!rect) rect = tile.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      if (pending) return;
-      pending = requestAnimationFrame(() => {
-        pending = null;
-        tile.style.setProperty('--mx', x + 'px');
-        tile.style.setProperty('--my', y + 'px');
-
-        const px = (x / rect.width) - 0.5;
-        const py = (y / rect.height) - 0.5;
-        const rotateY = (px * MAX_TILT * 2).toFixed(2);
-        const rotateX = (py * -MAX_TILT * 2).toFixed(2);
-        tile.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-      });
-    });
-
-    window.addEventListener('resize', () => { rect = null; });
-    tile.addEventListener('mouseleave', () => {
-      if (pending) cancelAnimationFrame(pending);
-      pending = null;
-      rect = null;
-      tile.classList.add('tile-resetting');
-      tile.style.transform = '';
-    });
-  });
-})();
-} catch (e) { console.error('tile tilt setup failed:', e); }
-
 /* ── Theme toggle (dark / light) ── */
 try {
 (function () {
@@ -302,83 +256,6 @@ try {
   });
 })();
 } catch (e) { console.error('theme toggle setup failed:', e); }
-
-/* ── Inline soundtrack player ── */
-try {
-(function () {
-  const audio = document.getElementById('bgMusic');
-  const play = document.getElementById('musicPauseBtn');
-  const playLabel = document.getElementById('musicPlayLabel');
-  const mute = document.getElementById('musicMute');
-  const volume = document.getElementById('volumeSlider');
-  const seek = document.getElementById('musicSeek');
-  const current = document.getElementById('musicCurrent');
-  const duration = document.getElementById('musicDuration');
-  const status = document.getElementById('musicStatus');
-  if (!audio || !play) return;
-  const formatTime = seconds => {
-    if (!Number.isFinite(seconds)) return '--:--';
-    const whole = Math.max(0, Math.floor(seconds));
-    return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
-  };
-  const syncPlayback = () => {
-    const playing = !audio.paused;
-    play.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
-    playLabel.textContent = playing ? 'Pause' : 'Play';
-    play.querySelector('.play-symbol').toggleAttribute('hidden', playing);
-    play.querySelector('.pause-symbol').toggleAttribute('hidden', !playing);
-    status.textContent = playing ? 'playing' : 'paused';
-  };
-  const syncTime = () => {
-    const ready = Number.isFinite(audio.duration) && audio.duration > 0;
-    seek.disabled = !ready;
-    if (ready) {
-      seek.max = audio.duration;
-      seek.value = audio.currentTime;
-    }
-    current.textContent = formatTime(audio.currentTime);
-    duration.textContent = formatTime(audio.duration);
-    seek.setAttribute('aria-valuetext', `${current.textContent} of ${duration.textContent}`);
-  };
-  const syncVolume = () => {
-    const silent = audio.muted || audio.volume === 0;
-    mute.textContent = silent ? 'Unmute' : 'Mute';
-    mute.setAttribute('aria-label', silent ? 'Unmute music' : 'Mute music');
-    mute.setAttribute('aria-pressed', String(silent));
-    volume.value = Math.round(audio.volume * 100);
-  };
-  audio.volume = Number(volume.value) / 100;
-  play.addEventListener('click', async () => {
-    if (!audio.paused) { audio.pause(); return; }
-    play.disabled = true;
-    status.textContent = 'loading…';
-    try { await audio.play(); }
-    catch (_) { status.textContent = 'unable to play — try again'; }
-    finally { play.disabled = false; }
-  });
-  mute.addEventListener('click', () => {
-    if (audio.volume === 0) { audio.volume = 0.4; audio.muted = false; }
-    else audio.muted = !audio.muted;
-  });
-  volume.addEventListener('input', () => {
-    audio.volume = Number(volume.value) / 100;
-    audio.muted = false;
-  });
-  seek.addEventListener('input', () => {
-    if (Number.isFinite(audio.duration)) audio.currentTime = Number(seek.value);
-    syncTime();
-  });
-  audio.addEventListener('play', syncPlayback);
-  audio.addEventListener('pause', syncPlayback);
-  audio.addEventListener('ended', syncPlayback);
-  audio.addEventListener('timeupdate', syncTime);
-  audio.addEventListener('loadedmetadata', syncTime);
-  audio.addEventListener('durationchange', syncTime);
-  audio.addEventListener('volumechange', syncVolume);
-  audio.addEventListener('error', () => { status.textContent = 'audio unavailable'; });
-  syncPlayback(); syncTime(); syncVolume();
-})();
-} catch (e) { console.error('music player setup failed:', e); }
 
 /* ── Easter egg (corner pfp) ──
    This link previously relied only on CSS :hover/:focus-visible to reveal
@@ -404,7 +281,7 @@ if (copyBtn) {
   let resetTimer = null;
 
   copyBtn.addEventListener('click', async () => {
-    const username = 'judokacube';
+    const username = document.querySelector('[data-discord-username]')?.textContent || 'jdkcube';
 
     try {
       await navigator.clipboard.writeText(username);
@@ -455,6 +332,83 @@ try {
     offline: 'Offline'
   };
 
+  const avatarImages = document.querySelectorAll('[data-discord-avatar]');
+  const decorationImages = document.querySelectorAll('[data-discord-decoration]');
+  for (const image of avatarImages) image.addEventListener('error', () => {
+    if (image.getAttribute('src') !== 'assets/discord-avatar.png') image.src = 'assets/discord-avatar.png';
+  });
+  for (const image of decorationImages) image.addEventListener('error', () => { image.hidden = true; });
+  function updateImage(image, url) {
+    if (image.dataset.liveSrc === url) return;
+    image.dataset.liveSrc = url;
+    image.src = url;
+    image.hidden = false;
+  }
+  function renderProfile(data, status) {
+    const user = data.discord_user || {};
+    const name = user.global_name || user.display_name || 'JDKCube';
+    const username = user.username || 'jdkcube';
+    document.querySelectorAll('[data-discord-name]').forEach(el => { el.textContent = name; });
+    document.querySelectorAll('[data-discord-username]').forEach(el => { el.textContent = username; });
+    document.querySelectorAll('[data-discord-status]').forEach(el => {
+      el.classList.remove('online', 'idle', 'dnd', 'offline');
+      el.classList.add(status);
+      el.title = STATUS_LABELS[status];
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', STATUS_LABELS[status]);
+    });
+    if (/^(a_)?[a-f0-9]+$/.test(user.avatar || '')) {
+      const extension = user.avatar.startsWith('a_') ? 'gif' : 'png';
+      const url = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${user.avatar}.${extension}?size=256`;
+      avatarImages.forEach(image => updateImage(image, url));
+    } else if (user.id) {
+      const defaultIndex = Number((BigInt(DISCORD_USER_ID) >> 22n) % 6n);
+      avatarImages.forEach(image => updateImage(image, `https://cdn.discordapp.com/embed/avatars/${defaultIndex}.png`));
+    }
+    const decoration = user.avatar_decoration_data?.asset;
+    decorationImages.forEach(image => {
+      image.hidden = !decoration;
+      if (/^(a_)?[a-f0-9]+$/.test(decoration || '')) updateImage(image, `https://cdn.discordapp.com/avatar-decoration-presets/${decoration}.png?size=160`);
+    });
+    const guild = user.primary_guild;
+    const guildEl = document.getElementById('discordGuild');
+    guildEl.hidden = !guild?.identity_enabled;
+    if (guild?.identity_enabled) {
+      document.getElementById('discordGuildTag').textContent = guild.tag || '';
+      const icon = document.getElementById('discordGuildIcon');
+      const valid = /^\d+$/.test(guild.identity_guild_id) && /^[a-f0-9]+$/.test(guild.badge || '');
+      icon.hidden = !valid;
+      if (valid) updateImage(icon, `https://cdn.discordapp.com/clan-badges/${guild.identity_guild_id}/${guild.badge}.png?size=32`);
+    }
+    const custom = (data.activities || []).find(activity => activity.type === 4);
+    const customBox = document.getElementById('discordCustomStatus');
+    customBox.hidden = !custom;
+    if (custom) {
+      document.getElementById('discordCustomText').textContent = custom.state || '';
+      const emoji = document.getElementById('discordCustomEmoji');
+      emoji.replaceChildren();
+      if (/^\d+$/.test(custom.emoji?.id || '')) {
+        const image = document.createElement('img');
+        image.src = `https://cdn.discordapp.com/emojis/${custom.emoji.id}.${custom.emoji.animated ? 'gif' : 'png'}?size=32`;
+        image.alt = custom.emoji.name || '';
+        emoji.append(image);
+      } else emoji.textContent = custom.emoji?.name || '';
+    }
+    // These optional fields are not currently exposed by Lanyard. Keep the
+    // supplied snapshot unless the public provider actually supplies them.
+    const banner = document.getElementById('discordBanner');
+    const bannerImage = banner.querySelector('img');
+    if (/^(a_)?[a-f0-9]+$/.test(user.banner || '')) {
+      banner.classList.add('has-live-banner');
+      updateImage(bannerImage, `https://cdn.discordapp.com/banners/${DISCORD_USER_ID}/${user.banner}.${user.banner.startsWith('a_') ? 'gif' : 'png'}?size=600`);
+    } else if (/^#[0-9a-f]{6}$/i.test(user.banner_color || '') || Number.isInteger(user.accent_color)) {
+      banner.classList.add('has-live-banner');
+      bannerImage.hidden = true;
+      banner.style.backgroundColor = user.banner_color || '#' + user.accent_color.toString(16).padStart(6, '0');
+    }
+    if (typeof user.bio === 'string') document.querySelector('.dc-bio').textContent = user.bio;
+  }
+
   // Builds a usable image URL from a Discord rich-presence asset string.
   // Spotify assets are handled separately since Lanyard gives a direct URL.
   function resolveAssetUrl(applicationId, assetKey) {
@@ -498,7 +452,8 @@ try {
   }
 
   function render(data) {
-    const status = data.discord_status || 'offline';
+    const status = Object.hasOwn(STATUS_LABELS, data.discord_status) ? data.discord_status : 'offline';
+    renderProfile(data, status);
     dot.className = 'da-status-dot ' + status;
     statusText.textContent = STATUS_LABELS[status] || 'Offline';
 
@@ -541,19 +496,37 @@ try {
     showEmpty();
   }
 
+  let fetching = false;
   async function fetchActivity() {
+    if (fetching || document.hidden) return;
+    fetching = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
     try {
-      const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`);
+      const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`, {signal: controller.signal});
+      if (!res.ok) throw new Error('Presence unavailable');
       const json = await res.json();
-      if (json && json.success && json.data) render(json.data);
-    } catch (err) {
-      statusText.textContent = 'unavailable';
+      if (!json?.success || !json.data) throw new Error('Presence unavailable');
+      render(json.data);
+    } catch (_) {
+      statusText.textContent = 'status unavailable';
       dot.className = 'da-status-dot offline';
+      activityBox.hidden = true;
+      emptyMsg.hidden = true;
+      document.querySelectorAll('[data-discord-status]').forEach(el => {
+        el.classList.remove('online', 'idle', 'dnd');
+        el.classList.add('offline');
+        el.title = 'Status unavailable';
+        el.setAttribute('aria-label', 'Status unavailable');
+      });
+    } finally {
+      clearTimeout(timeout);
+      fetching = false;
     }
   }
-
   fetchActivity();
   setInterval(fetchActivity, POLL_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchActivity(); });
 })();
 } catch (e) { console.error('discord activity widget setup failed:', e); }
 

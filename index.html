@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=9" />
-  <link rel="stylesheet" href="design.css?v=9" />
+  <link rel="stylesheet" href="design.css?v=11" />
   <script>
     (function () {
       var saved; try { saved = localStorage.getItem('jdkcube-theme'); } catch (_) {}
@@ -36,57 +36,13 @@
       <p class="dash-desc">httyd · hollow knight · scuba · linux · games</p>
     </div>
 
-      <section class="audio-player" id="musicWidget" aria-label="Background music player">
-        <div class="player-heading"><span>soundtrack</span><span id="musicStatus" role="status">paused</span></div>
-        <div class="player-track"><span class="record-art" aria-hidden="true"><span></span></span><div><h2>Romantic Flight</h2><p>From How to Train Your Dragon · John Powell</p></div></div>
-        <div class="player-timeline"><input type="range" id="musicSeek" min="0" max="100" value="0" step="0.1" aria-label="Playback position" disabled /><div class="player-times"><span id="musicCurrent">0:00</span><span id="musicDuration">--:--</span></div></div>
-        <div class="player-controls"><button id="musicPauseBtn" class="player-play" type="button" aria-label="Play music"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="play-symbol" d="M7 4v16l13-8Z"/><path class="pause-symbol" d="M5 4h5v16H5Zm9 0h5v16h-5Z" hidden/></svg><span id="musicPlayLabel">Play</span></button><button id="musicMute" type="button" aria-label="Mute music" aria-pressed="false">Mute</button><label class="player-volume">Volume<input type="range" id="volumeSlider" min="0" max="100" value="40" aria-label="Volume" /></label></div>
-      </section></header>
+        <section class="hero-presence" id="discordActivityTile" aria-label="Live Discord activity">
 
-    <!-- tile grid -->
-    <div class="tile-grid">
-
-      <div class="tile-col-book">
-        <!-- BOOK OF DRAGONS LAUNCH TILE -->
-        <a class="tile tile-launch tile-book-launch" href="https://judokacube.github.io/bookofdragons/">
-          <div class="tile-spotlight" aria-hidden="true"></div>
-          <div class="tile-launch-icon tile-book-icon"><img src="assets/dragon-logo.png" alt="" /></div>
-          <div class="tile-launch-text">
-            <h3>Book of Dragons</h3>
-          </div>
-          <span class="tile-launch-arrow">↗</span>
-        </a>
-
-        <!-- MINECRAFT LAUNCH TILE -->
-        <a class="tile tile-launch tile-mc-launch" href="https://judokacube.github.io/jdkcraft">
-          <div class="tile-spotlight" aria-hidden="true"></div>
-          <div class="tile-launch-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9"/></svg></div>
-          <div class="tile-launch-text">
-            <h3>Minecraft</h3>
-          </div>
-          <span class="tile-launch-arrow">↗</span>
-        </a>
-      </div>
-
-      <div class="tile-col-about">
-        <!-- ABOUT LAUNCH TILE -->
-        <button class="tile tile-launch tile-about-launch" id="openAbout" aria-haspopup="dialog">
-          <div class="tile-spotlight" aria-hidden="true"></div>
-          <div class="tile-launch-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg></div>
-          <div class="tile-launch-text">
-            <h3>About Me</h3>
-            <p>httyd, hollow knight and more.</p>
-          </div>
-          <span class="tile-launch-arrow">↗</span>
-        </button>
-
-        <!-- DISCORD ACTIVITY TILE (live via Lanyard) -->
-        <section class="tile tile-discord-activity" id="discordActivityTile" aria-label="Live Discord activity">
-          <div class="tile-spotlight" aria-hidden="true"></div>
           <div class="tile-head">
-            <span class="tile-label">// now on discord</span>
+            <span class="tile-label">on discord</span>
           </div>
 
+<div class="hero-profile-identity"><img src="assets/discord-avatar.png" data-discord-avatar alt="JDKCube’s current Discord avatar" width="64" height="64" /><div><h2 data-discord-name>JDKCube</h2><p>@<span data-discord-username>jdkcube</span></p></div></div>
           <div class="da-status-row">
             <span class="da-status-dot" id="daStatusDot"></span>
             <span class="da-status-text" id="daStatusText">connecting…</span>
@@ -104,11 +60,12 @@
           </div>
 
           <p class="da-empty-msg" id="daEmptyMsg" hidden>not doing anything in particular right now</p>
-        </section>
-      </div>
+        <button class="hero-profile-link" id="openDiscordHero" type="button" aria-haspopup="dialog">View Discord profile</button></section>
+    </header>
 
-      <!-- PROJECTS TILE -->
-      <section class="tile tile-projects">
+    <!-- tile grid -->
+    <div class="tile-grid">
+<section class="tile tile-projects">
         <div class="tile-spotlight" aria-hidden="true"></div>
         <div class="tile-head">
           <span class="tile-label">// projects</span>
@@ -159,8 +116,17 @@
         <p class="projects-more">and more on my <a href="https://github.com/JudokaCube" target="_blank" rel="noopener noreferrer" class="projects-more-link">github</a></p>
       </section>
 
-      <!-- TERMINAL LAUNCH TILE -->
-      <button class="tile tile-launch tile-terminal-launch" id="openTerminal" aria-haspopup="dialog">
+<button class="tile tile-launch tile-about-launch" id="openAbout" aria-haspopup="dialog">
+          <div class="tile-spotlight" aria-hidden="true"></div>
+          <div class="tile-launch-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg></div>
+          <div class="tile-launch-text">
+            <h3>About Me</h3>
+            <p>httyd, hollow knight and more.</p>
+          </div>
+          <span class="tile-launch-arrow">↗</span>
+        </button>
+
+<button class="tile tile-launch tile-terminal-launch" id="openTerminal" aria-haspopup="dialog">
         <div class="tile-spotlight" aria-hidden="true"></div>
         <div class="tile-launch-icon">&gt;_</div>
         <div class="tile-launch-text">
@@ -170,20 +136,36 @@
         <span class="tile-launch-arrow">↗</span>
       </button>
 
-      <!-- DISCORD LAUNCH TILE -->
-      <button class="tile tile-launch tile-discord-launch" id="openDiscord" aria-haspopup="dialog">
+<a class="tile tile-launch tile-book-launch" href="https://judokacube.github.io/bookofdragons/">
+          <div class="tile-spotlight" aria-hidden="true"></div>
+          <div class="tile-launch-icon tile-book-icon"><img src="assets/dragon-logo.png" alt="" /></div>
+          <div class="tile-launch-text">
+            <h3>Book of Dragons</h3>
+          </div>
+          <span class="tile-launch-arrow">↗</span>
+        </a>
+
+<a class="tile tile-launch tile-mc-launch" href="https://judokacube.github.io/jdkcraft">
+          <div class="tile-spotlight" aria-hidden="true"></div>
+          <div class="tile-launch-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9"/></svg></div>
+          <div class="tile-launch-text">
+            <h3>Minecraft</h3>
+          </div>
+          <span class="tile-launch-arrow">↗</span>
+        </a>
+
+<button class="tile tile-launch tile-discord-launch" id="openDiscord" aria-haspopup="dialog">
         <div class="tile-spotlight" aria-hidden="true"></div>
         <div class="tile-launch-avatar">
-          <img src="assets/pfp.jpg" alt="" />
-          <span class="tile-launch-dot"></span>
+          <img src="assets/discord-avatar.png" data-discord-avatar alt="" />
+          <span class="tile-launch-dot dnd" data-discord-status></span>
         </div>
         <div class="tile-launch-text">
           <h3>Discord</h3>
-          <p>@judokacube</p>
+          <p>@<span data-discord-username>jdkcube</span></p>
         </div>
         <span class="tile-launch-arrow">↗</span>
       </button>
-
     </div>
 
     <!-- decoration tiles -->
@@ -363,61 +345,19 @@
       <button class="modal-close" id="closeDiscord" aria-label="Close discord profile">✕</button>
 
       <div class="dc-card">
-
-        <div class="dc-banner">
-          <img class="dc-banner-img" src="assets/banner.jpg" alt="" aria-hidden="true" />
-        </div>
-
+        <div class="dc-banner" id="discordBanner"><img class="dc-banner-img" src="assets/discord-profile-reference.png" alt="" aria-hidden="true" /></div>
         <div class="dc-avatar-row">
-          <div class="dc-avatar-wrap">
-            <div class="dc-avatar">
-              <img src="assets/pfp.jpg" alt="JDKCube avatar" class="dc-avatar-img" />
-            </div>
-            <span class="dc-status-dot dnd" title="Do Not Disturb"></span>
-          </div>
-          <div class="dc-badges"></div>
+          <div class="dc-avatar-wrap"><div class="dc-avatar"><img src="assets/discord-avatar.png" data-discord-avatar alt="JDKCube avatar" class="dc-avatar-img" /></div><img class="dc-avatar-decoration" data-discord-decoration src="assets/discord-decoration.png" alt="" /><span class="dc-status-dot dnd" data-discord-status title="Do Not Disturb"></span></div>
+          <div class="dc-custom-status" id="discordCustomStatus"><span id="discordCustomEmoji">🤍</span><span id="discordCustomText">httyd | working, might reply late</span></div>
         </div>
-
         <div class="dc-body">
-
-          <div class="dc-names">
-            <span class="dc-display-name">JDKCube</span>
-            <span class="dc-username">judokacube</span>
-          </div>
-
-          <div class="dc-pronouns">he/him/lazy</div>
-
-          <div class="dc-custom-status">
-            <span class="dc-status-emoji">🤍</span>
-            <span class="dc-status-text">httyd | hk 109% PoP</span>
-          </div>
-
-          <div class="dc-divider"></div>
-
-          <div class="dc-about-label">ABOUT ME</div>
-          <div class="dc-bio">
-            <p>Not much to say, i like games, hollow knight and i like httyd. I also scuba dive ➴ jdkcube.net</p>
-            <p>rory, king 🤍</p>
-            <p>triple stryke best dragon oat</p>
-          </div>
-
-          <div class="dc-divider"></div>
-
-          <div class="dc-meta-label">MEMBER SINCE</div>
-          <div class="dc-meta-row">
-            <span class="dc-meta-value">2021</span>
-          </div>
-
-          <div class="dc-user-id-row">
-            <span class="dc-meta-label-inline">USER ID</span>
-            <span class="dc-user-id">820292272209002526</span>
-          </div>
-
-          <button class="dc-copy-btn" id="copyBtn" aria-label="Copy username to clipboard">
-            <span class="dc-copy-label">Copy Username</span>
-            <span class="dc-copy-tick" aria-hidden="true">✓ Copied!</span>
-          </button>
-
+          <h2 class="dc-display-name" data-discord-name>JDKCube</h2>
+          <div class="dc-identity-line"><span class="dc-username" data-discord-username>jdkcube</span><span>·</span><span>he/him/lazy</span><span class="dc-guild" id="discordGuild"><img src="assets/discord-guild.png" id="discordGuildIcon" alt="" /><span id="discordGuildTag">BERK</span></span></div>
+          <div class="dc-actions"><a href="https://discord.com/users/820292272209002526" target="_blank" rel="noopener noreferrer" class="dc-open-profile">Open in Discord</a><button class="dc-copy-btn" id="copyBtn" aria-label="Copy username to clipboard"><span class="dc-copy-label">Copy username</span><span class="dc-copy-tick" aria-hidden="true">Copied!</span></button></div>
+          <section class="dc-profile-section"><h3>Bio</h3><div class="dc-bio"><p>Java Development Kit (call me jdk, java, cube, jdkcube, wtv u want)</p><p>rory, king 🤍<br />triple stryke best dragon oat</p></div></section>
+          <section class="dc-profile-section"><h3>Member Since</h3><p>Mar 13, 2021</p></section>
+          <section class="dc-profile-section"><h3>Connections</h3><ul class="dc-connections"><li><a href="https://jdkcube.net" target="_blank" rel="noopener noreferrer">jdkcube.net <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/JudokaCube" target="_blank" rel="noopener noreferrer">JudokaCube <span aria-hidden="true">↗</span></a></li><li><span>JDKCube</span><small>Steam · Member since Dec 25, 2021</small></li></ul></section>
+          <details class="dc-profile-details"><summary>Profile details</summary><p>User ID: 820292272209002526</p><p id="discordProfileNote">Avatar and status update live when available. Bio, banner, pronouns and connections use the supplied profile snapshot.</p></details>
         </div>
       </div>
     </div>
@@ -543,7 +483,31 @@
   </div>
 
   <!-- ░░ MUSIC PLAYER ░░ -->
-  <audio id="bgMusic" src="assets/music.mp3" loop preload="metadata"></audio>
+  <audio id="bgMusic" preload="none"></audio>
+
+      <section class="audio-player" id="musicWidget" aria-label="Background music player">
+        <div class="player-heading">
+          <span>playlist <span id="musicTrackNumber">1 / 5</span></span>
+          <span id="musicStatus" role="status">paused</span>
+          <button id="musicCompactPlay" type="button" aria-label="Play music" hidden>Play</button>
+          <button id="musicToggle" type="button" aria-expanded="true" aria-controls="musicContent">Hide</button>
+        </div>
+        <div id="musicContent">
+          <div class="player-track"><span class="record-art" aria-hidden="true"><span></span></span><div><h2 id="musicTitle">Water Lily</h2><p>Kevin MacLeod</p></div></div>
+          <label class="player-select-label" for="musicTrack">Choose a track</label>
+          <select id="musicTrack" class="player-select">
+            <option value="0">Water Lily</option><option value="1">Dream Culture</option><option value="2">Floating Cities</option><option value="3">Evening Fall (Harp)</option><option value="4">Carefree</option>
+          </select>
+          <div class="player-timeline"><input type="range" id="musicSeek" min="0" max="100" value="0" step="0.1" aria-label="Playback position" disabled /><div class="player-times"><span id="musicCurrent">0:00</span><span id="musicDuration">--:--</span></div></div>
+          <div class="player-controls">
+            <button id="musicPrevious" type="button" aria-label="Previous track" title="Previous track"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 4h2v16H5Zm14 0L8 12l11 8Z"/></svg></button>
+            <button id="musicPauseBtn" class="player-play" type="button" aria-label="Play music"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="play-symbol" d="M7 4v16l13-8Z"/><path class="pause-symbol" d="M5 4h5v16H5Zm9 0h5v16h-5Z" hidden/></svg><span id="musicPlayLabel">Play</span></button>
+            <button id="musicNext" type="button" aria-label="Next track" title="Next track"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17 4h2v16h-2ZM5 4v16l11-8Z"/></svg></button>
+          </div>
+          <div class="player-volume-row"><button id="musicMute" type="button" aria-label="Mute music" aria-pressed="false">Mute</button><label class="player-volume">Volume<input type="range" id="volumeSlider" min="0" max="100" value="40" aria-label="Volume" /></label></div>
+          <details class="player-credits"><summary>Music credits</summary><p>All five tracks by <a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer">Kevin MacLeod</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Re-encoded to 128 kbps MP3; music unchanged. <a id="musicSource" href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400035" target="_blank" rel="noopener noreferrer">Current track source</a>.</p></details>
+        </div>
+      </section>
 
   <!-- ░░ THEME TOGGLE ░░ -->
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle light / dark mode">
@@ -557,6 +521,7 @@
     <img src="assets/pfp.jpg" alt="" class="easter-egg-img" />
   </a>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=11"></script>
+  <script src="music-player.js?v=11"></script>
 </body>
 </html>

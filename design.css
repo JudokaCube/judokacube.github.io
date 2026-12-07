@@ -180,3 +180,116 @@ input, select { min-width:0; }
  .tile-decor-fastfetch .ff-ascii { border:0; padding:0; font-size:.6rem; }
  .tile-decor-fastfetch .ff-info { font-size:.75rem; }
 }
+
+/* Dividers stay attached to each entry across one- and two-column layouts. */
+.tile-projects .projects-grid { gap:1rem; }
+.tile-projects .project-card { border:1px solid var(--border); border-radius:3px; padding:1rem; }
+.tile-projects .project-card:hover { border-color:var(--border-cyan); background:var(--bg-card-hov); }
+.player-heading { align-items:center; flex-wrap:wrap; gap:.5rem; }
+.player-heading > :first-child { margin-right:auto; }
+#musicTrackNumber { color:var(--text-dim); margin-left:.25rem; }
+.player-heading button, .player-volume-row button { min-height:36px; border:1px solid var(--border); border-radius:3px; background:none; padding:.35rem .6rem; color:var(--text); font:inherit; cursor:pointer; }
+.audio-player.is-collapsed { align-self:center; }
+.audio-player.is-collapsed .player-heading { margin:0; padding:0; border:0; }
+.player-select-label { display:block; font-size:.75rem; color:var(--text-muted); margin-bottom:.4rem; }
+.player-select { width:100%; min-height:40px; margin-bottom:1rem; padding:.5rem; border:1px solid var(--border); border-radius:3px; color:var(--text); background:var(--bg); font-size:.875rem; }
+.player-controls { justify-content:center; }
+.player-controls button { min-width:40px; }
+.player-volume-row { display:flex; align-items:center; gap:1rem; margin-top:.75rem; }
+.player-volume-row button { font-size:.8125rem; min-width:65px; }
+.player-volume-row .player-volume { max-width:none; }
+.player-credits { margin-top:1rem; border-top:1px solid var(--border); padding-top:.75rem; font-size:.75rem; line-height:1.6; color:var(--text-muted); }
+.player-credits summary { cursor:pointer; width:fit-content; }
+.player-credits p { margin:.5rem 0 0; }
+.player-credits a { text-decoration:underline; text-underline-offset:2px; }
+
+/* Solid, single-stroke windows: no glass, overlays or layered hover borders. */
+.tile:not(.tile-decor-image), .tile-projects .project-card,
+.about-modal-card, .specs-card, .term-window {
+ background:var(--bg-card-solid); backdrop-filter:none; -webkit-backdrop-filter:none;
+ opacity:1; box-shadow:none; border:1px solid var(--border); border-radius:4px;
+ transition:border-color .15s ease, background-color .15s ease;
+}
+.tile:not(.tile-decor-image):hover { background:var(--bg-card-solid-hov); box-shadow:none; border-color:var(--border-cyan); }
+.tile-launch-icon, .tile-launch-avatar img { box-shadow:none; }
+.tile-launch:hover .tile-launch-icon, .tile-launch:hover .tile-launch-avatar img { transform:none; box-shadow:none; }
+.tile-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-template-areas:"projects projects projects projects about about" "projects projects projects projects terminal terminal" "book book mc mc discord discord"; grid-template-rows:auto auto auto; }
+.tile-book-launch { grid-area:book; } .tile-mc-launch { grid-area:mc; } .tile-about-launch { grid-area:about; }
+.tile-projects .projects-grid { gap:0; }
+.tile-projects .project-card { border:0; border-radius:0; padding:1.25rem; }
+.tile-projects .project-card:nth-child(even) { border-left:1px solid var(--border); }
+.tile-projects .project-card:nth-child(n+3) { border-top:1px solid var(--border); }
+.tile-projects .project-card:hover { border-color:var(--border); background:var(--bg-card-hov); }
+.projects-more { border-top:1px solid var(--border); margin-top:0; padding-top:1rem; }
+.hero-presence { width:100%; max-width:360px; justify-self:end; min-width:0; padding:1.5rem; border:1px solid var(--border); border-radius:4px; background:var(--bg-card-solid); }
+.hero-presence .tile-head { margin-bottom:1rem; }
+.hero-profile-identity { display:flex; align-items:center; gap:1rem; margin-bottom:1.25rem; }
+.hero-profile-identity > img { width:64px; height:64px; border-radius:50%; object-fit:cover; }
+.hero-profile-identity h2 { font-size:1.25rem; letter-spacing:-.02em; margin:0 0 .25rem; }
+.hero-profile-identity p { font-size:.875rem; color:var(--text-muted); }
+.hero-profile-link { display:block; margin-top:1rem; padding:.5rem 0; min-height:40px; border:0; background:none; color:var(--text); font-size:.875rem; text-decoration:underline; text-underline-offset:4px; }
+.hero-presence .da-status-row { margin-bottom:.75rem; }
+.hero-presence .da-activity-name { font-size:.9375rem; line-height:1.5; }
+/* Restore the corner player. Its compact bar remains usable without opening it. */
+.audio-player { position:fixed; top:1rem; left:1rem; z-index:900; width:min(360px,calc(100vw - 2rem)); max-width:none; max-height:calc(100dvh - 2rem); overflow-y:auto; overscroll-behavior:contain; box-shadow:none; border-color:var(--border-cyan); }
+.audio-player.is-collapsed { width:auto; max-width:calc(100vw - 5rem); padding:.4rem .6rem; }
+.audio-player.is-collapsed .player-heading > span { display:none; }
+body.modal-open .audio-player { visibility:hidden; pointer-events:none; }
+/* Profile uses the supplied banner snapshot and Discord's live identity assets. */
+.dc-modal-box { width:min(420px,100%); padding:0; border-radius:10px; scrollbar-width:thin; }
+.dc-modal-box .dc-card, .modal-overlay.open .dc-modal-box .dc-card { max-width:none; width:100%; color:#f2f3f5; background:#28292b; border:1px solid #494b50; border-radius:10px; box-shadow:none; overflow:hidden; }
+.dc-banner { height:180px; background:#080808 url("assets/discord-profile-reference.png") center top / calc(100% + 40px) auto no-repeat; }
+.dc-banner.has-live-banner { background-image:none; }
+.dc-banner:not(.has-live-banner) .dc-banner-img { display:none; }
+.dc-banner.has-live-banner .dc-banner-img { position:static; width:100%; height:100%; object-fit:cover; }
+.dc-avatar-row { padding:0 28px; margin-top:-48px; align-items:flex-end; gap:1rem; }
+.dc-avatar-wrap { flex:0 0 116px; width:116px; height:116px; animation:none !important; }
+.modal-overlay.open .dc-avatar-wrap { opacity:1; transform:none; }
+.dc-avatar { width:116px; height:116px; border:0; box-shadow:none; background:#18191c; }
+.dc-avatar-img { filter:none; }
+.dc-avatar-decoration { position:absolute; inset:-10%; width:120%; max-width:none; height:120%; pointer-events:none; }
+.dc-status-dot { width:28px; height:28px; border:4px solid #28292b; bottom:0; right:0; z-index:2; }
+.dc-status-dot.dnd::after { width:12px; height:4px; background:#28292b; }
+[data-discord-status].online { background:#3ba56b; }
+[data-discord-status].idle { background:#e9b64f; }
+[data-discord-status].dnd { background:#d877a0; }
+[data-discord-status].offline { background:#828990; }
+.dc-avatar-row .dc-custom-status { position:relative; flex:1; min-width:0; margin:0 0 12px; padding:.7rem; border:1px solid #46484e; border-radius:18px; background:#222327; font-size:.8125rem; line-height:1.35; color:#f2f3f5; display:flex; align-items:flex-start; gap:.3rem; }
+#discordCustomEmoji img { width:18px; height:18px; }
+.dc-body { padding:1.75rem 28px; }
+.modal-overlay.open .dc-body > * { animation:none; opacity:1; transform:none; }
+.dc-display-name { display:block; font-size:1.5rem; line-height:1.2; margin-bottom:.5rem; color:#f2f3f5; }
+.dc-identity-line { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem; font-size:.8125rem; line-height:1.5; color:#f2f3f5; }
+.dc-username { font-size:inherit; color:inherit; }
+.dc-guild { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .5rem; background:#343539; border-radius:6px; margin-left:.25rem; font-size:.6875rem; }
+.dc-guild img { width:16px; height:16px; }
+.dc-actions { display:flex; gap:.5rem; margin:1.5rem 0 2rem; }
+.dc-actions a, .dc-actions .dc-copy-btn { display:flex; align-items:center; justify-content:center; flex:1; min-height:36px; width:auto; margin:0; padding:.5rem; border:1px solid #505157; border-radius:6px; background:#393a3e; box-shadow:none; color:#f2f3f5; font-size:.8125rem; text-decoration:none; }
+.dc-actions a:hover, .dc-actions .dc-copy-btn:hover { background:#46474d; }
+.dc-profile-section { margin:0 0 1.75rem; }
+.dc-profile-section h3 { font-size:.75rem; font-weight:500; margin:0 0 .6rem; color:#f2f3f5; }
+.dc-profile-section p, .dc-bio { font-size:.875rem; line-height:1.45; color:#f2f3f5; white-space:pre-line; }
+.dc-bio { border:0; padding:0; }
+.dc-bio p { margin:0 0 1rem; }
+.dc-connections { list-style:none; margin:0; padding:0; display:grid; gap:.7rem; font-size:.875rem; }
+.dc-connections a { color:#f2f3f5; text-decoration:none; }
+.dc-connections a:hover { text-decoration:underline; }
+.dc-connections small { display:block; font-size:.75rem; color:#c4c6cc; margin-top:.15rem; }
+.dc-profile-details { color:#b5bac1; font-size:.6875rem; line-height:1.5; border-top:1px solid #494b50; padding-top:.75rem; }
+.dc-profile-details summary { cursor:pointer; }
+.dc-profile-details p { margin:.5rem 0 0; }
+.dc-modal-box .modal-close { top:.6rem; right:.6rem; z-index:5; color:#f2f3f5; background:#222327; border:1px solid #505157; width:32px; height:32px; }
+@media(max-width:1100px) {
+ .tile-projects .project-card:nth-child(even) { border-left:0; }
+ .tile-projects .project-card:nth-child(n+2) { border-top:1px solid var(--border); }
+}
+@media(max-width:650px) {
+ .tile-grid { display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"projects" "about" "terminal" "book" "mc" "discord"; }
+ .hero-presence { max-width:none; justify-self:stretch; padding:1.25rem; }
+ .dc-avatar-row { padding-inline:20px; gap:.6rem; }
+ .dc-body { padding:1.5rem 20px; }
+ .dc-avatar-wrap, .dc-avatar { width:100px; height:100px; }
+ .dc-avatar-wrap { flex-basis:100px; }
+ .dc-avatar-row .dc-custom-status { font-size:.75rem; }
+ .dc-banner { height:160px; }
+}
