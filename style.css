@@ -1774,8 +1774,9 @@ body.modal-open .easter-egg {
   to   { transform: rotateX(360deg) rotateY(360deg); }
 }
 
-.tile-decor:hover .cube {
-  animation-duration: 4s;
+.cube-scene { transition:scale .35s cubic-bezier(.22,1,.36,1); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .tile-decor:hover .cube-scene { scale:1.08; }
 }
 
 /* ── themed image tile ──
