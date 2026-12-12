@@ -237,25 +237,6 @@ builtins.help = _browser_help
 })();
 } catch (e) { console.error('terminal setup failed:', e); }
 
-/* ── Theme toggle (dark / light) ── */
-try {
-(function () {
-  const root   = document.documentElement;
-  const toggle = document.getElementById('themeToggle');
-  if (!toggle) return;
-
-  toggle.addEventListener('click', () => {
-    const isLight = root.getAttribute('data-theme') === 'light';
-    if (isLight) {
-      root.removeAttribute('data-theme');
-      try { localStorage.setItem('jdkcube-theme', 'dark'); } catch (_) {}
-    } else {
-      root.setAttribute('data-theme', 'light');
-      try { localStorage.setItem('jdkcube-theme', 'light'); } catch (_) {}
-    }
-  });
-})();
-} catch (e) { console.error('theme toggle setup failed:', e); }
 
 /* ── Easter egg (corner pfp) ──
    This link previously relied only on CSS :hover/:focus-visible to reveal

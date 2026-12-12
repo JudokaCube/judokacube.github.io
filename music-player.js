@@ -37,7 +37,10 @@
     const label = wantsPlayback ? 'Pause' : 'Play';
     play.setAttribute('aria-label', `${label} music`);
     compactPlay.setAttribute('aria-label', `${label} music`);
-    playLabel.textContent = compactPlay.textContent = label;
+    playLabel.textContent = label;
+    compactPlay.title = `${label} music`;
+    compactPlay.querySelector('.play-symbol').toggleAttribute('hidden', wantsPlayback);
+    compactPlay.querySelector('.pause-symbol').toggleAttribute('hidden', !wantsPlayback);
     play.querySelector('.play-symbol').toggleAttribute('hidden', wantsPlayback);
     play.querySelector('.pause-symbol').toggleAttribute('hidden', !wantsPlayback);
     status.textContent = wantsPlayback ? (audio.paused ? 'loading…' : 'playing') : 'paused';
@@ -53,7 +56,9 @@
   };
   const syncVolume = () => {
     const silent = audio.muted || audio.volume === 0;
-    mute.textContent = silent ? 'Unmute' : 'Mute';
+    mute.title = silent ? 'Unmute' : 'Mute';
+    mute.querySelector('.volume-on').toggleAttribute('hidden', silent);
+    mute.querySelector('.volume-off').toggleAttribute('hidden', !silent);
     mute.setAttribute('aria-label', `${silent ? 'Unmute' : 'Mute'} music`);
     mute.setAttribute('aria-pressed', String(silent));
     volume.value = Math.round(audio.volume * 100);
@@ -109,7 +114,8 @@
     if (!collapsed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       panelAnimation = byId('musicContent').animate([{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}], {duration:220,easing:'ease-out'});
     }
-    toggle.textContent = collapsed ? 'Show player' : 'Hide';
+    byId('musicToggleLabel').textContent = collapsed ? 'Music' : 'Hide';
+    toggle.title = collapsed ? 'Show music player' : 'Hide music player';
     toggle.setAttribute('aria-expanded', String(!collapsed));
     toggle.setAttribute('aria-label', collapsed ? 'Show music player' : 'Hide music player');
     try { localStorage.setItem('jdkcube-player-hidden-v2', String(collapsed)); } catch (_) {}
