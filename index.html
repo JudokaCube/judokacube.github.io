@@ -17,6 +17,7 @@
       if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
     })();
   </script>
+  <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body class="dashboard-body">
 
@@ -356,8 +357,7 @@
           <div class="dc-actions"><a href="https://discord.com/users/820292272209002526" target="_blank" rel="noopener noreferrer" class="dc-open-profile">Open in Discord</a><button class="dc-copy-btn" id="copyBtn" aria-label="Copy username to clipboard"><span class="dc-copy-label">Copy username</span><span class="dc-copy-tick" aria-hidden="true">Copied!</span></button></div>
           <section class="dc-profile-section"><h3>Bio</h3><div class="dc-bio"><p>Java Development Kit (call me jdk, java, cube, jdkcube, wtv u want)</p><p>rory, king 🤍<br />triple stryke best dragon oat</p></div></section>
           <section class="dc-profile-section"><h3>Member Since</h3><p>Mar 13, 2021</p></section>
-          <section class="dc-profile-section"><h3>Connections</h3><ul class="dc-connections"><li><a href="https://jdkcube.net" target="_blank" rel="noopener noreferrer">jdkcube.net <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/JudokaCube" target="_blank" rel="noopener noreferrer">JudokaCube <span aria-hidden="true">↗</span></a></li><li><span>JDKCube</span><small>Steam · Member since Dec 25, 2021</small></li></ul></section>
-          <details class="dc-profile-details"><summary>Profile details</summary><p>User ID: 820292272209002526</p><p id="discordProfileNote">Avatar and status update live when available. Bio, banner, pronouns and connections use the supplied profile snapshot.</p></details>
+          <section class="dc-profile-section"><h3>Connections</h3><ul class="dc-connections"><li><a href="https://jdkcube.net" target="_blank" rel="noopener noreferrer">jdkcube.net <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/JudokaCube" target="_blank" rel="noopener noreferrer">JudokaCube <span aria-hidden="true">↗</span></a></li><li><a href="https://steamcommunity.com/id/JDKCube/" target="_blank" rel="noopener noreferrer">JDKCube</a><small>Steam · Member since Dec 25, 2021</small></li></ul></section>
         </div>
       </div>
     </div>
@@ -488,7 +488,7 @@
       <section class="audio-player" id="musicWidget" aria-label="Background music player">
         <div class="player-heading">
           <span>playlist <span id="musicTrackNumber">1 / 5</span></span>
-          <span id="musicStatus" role="status">paused</span>
+          <span class="music-meter" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicStatus" role="status">paused</span>
           <button id="musicCompactPlay" type="button" aria-label="Play music" hidden>Play</button>
           <button id="musicToggle" type="button" aria-expanded="true" aria-controls="musicContent">Hide</button>
         </div>
@@ -521,7 +521,8 @@
     <img src="assets/pfp.jpg" alt="" class="easter-egg-img" />
   </a>
 
-  <script src="script.js?v=11"></script>
-  <script src="music-player.js?v=11"></script>
+  <script src="script.js?v=12"></script>
+  <script src="music-player.js?v=12"></script>
+<script src="motion.js?v=1"></script>
 </body>
 </html>

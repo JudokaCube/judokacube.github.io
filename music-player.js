@@ -33,6 +33,7 @@
     return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
   };
   const syncPlayback = () => {
+    byId('musicWidget').classList.toggle('is-playing', wantsPlayback && !audio.paused && !audio.ended);
     const label = wantsPlayback ? 'Pause' : 'Play';
     play.setAttribute('aria-label', `${label} music`);
     compactPlay.setAttribute('aria-label', `${label} music`);
@@ -99,10 +100,15 @@
     ensureLoaded();
     if (autoplay) start();
   };
+  let panelAnimation;
   const setCollapsed = collapsed => {
+    panelAnimation?.cancel();
     byId('musicWidget').classList.toggle('is-collapsed', collapsed);
     byId('musicContent').hidden = collapsed;
     compactPlay.hidden = !collapsed;
+    if (!collapsed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panelAnimation = byId('musicContent').animate([{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}], {duration:220,easing:'ease-out'});
+    }
     toggle.textContent = collapsed ? 'Show player' : 'Hide';
     toggle.setAttribute('aria-expanded', String(!collapsed));
     toggle.setAttribute('aria-label', collapsed ? 'Show music player' : 'Hide music player');
@@ -136,6 +142,8 @@
   });
   audio.addEventListener('play', syncPlayback);
   audio.addEventListener('playing', syncPlayback);
+  audio.addEventListener('waiting', () => byId('musicWidget').classList.remove('is-playing'));
+  audio.addEventListener('emptied', () => byId('musicWidget').classList.remove('is-playing'));
   audio.addEventListener('pause', syncPlayback);
   audio.addEventListener('ended', () => selectTrack(index + 1, true));
   audio.addEventListener('timeupdate', syncTime);

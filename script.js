@@ -293,10 +293,22 @@ if (copyBtn) {
       document.body.appendChild(ta);
       ta.focus();
       ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+      copyBtn.focus();
+      if (!copied) {
+        const label = copyBtn.querySelector('.dc-copy-label');
+        label.textContent = `Copy: ${username}`;
+        copyBtn.setAttribute('aria-label', `Copy this username: ${username}`);
+        clearTimeout(resetTimer);
+        copyBtn.classList.remove('copied');
+        resetTimer = setTimeout(() => { label.textContent = 'Copy username'; copyBtn.setAttribute('aria-label', 'Copy username to clipboard'); }, 4000);
+        return;
+      }
     }
 
+    copyBtn.querySelector('.dc-copy-label').textContent = 'Copy username';
     copyBtn.classList.add('copied');
     copyBtn.setAttribute('aria-label', 'Username copied!');
 
@@ -400,11 +412,17 @@ try {
     const bannerImage = banner.querySelector('img');
     if (/^(a_)?[a-f0-9]+$/.test(user.banner || '')) {
       banner.classList.add('has-live-banner');
+      bannerImage.hidden = false;
+      banner.style.backgroundColor = '';
       updateImage(bannerImage, `https://cdn.discordapp.com/banners/${DISCORD_USER_ID}/${user.banner}.${user.banner.startsWith('a_') ? 'gif' : 'png'}?size=600`);
-    } else if (/^#[0-9a-f]{6}$/i.test(user.banner_color || '') || Number.isInteger(user.accent_color)) {
+    } else if (/^#[0-9a-f]{6}$/i.test(user.banner_color || '') || (Number.isInteger(user.accent_color) && user.accent_color >= 0 && user.accent_color <= 0xffffff)) {
       banner.classList.add('has-live-banner');
       bannerImage.hidden = true;
-      banner.style.backgroundColor = user.banner_color || '#' + user.accent_color.toString(16).padStart(6, '0');
+      banner.style.backgroundColor = /^#[0-9a-f]{6}$/i.test(user.banner_color || '') ? user.banner_color : '#' + user.accent_color.toString(16).padStart(6, '0');
+    } else {
+      banner.classList.remove('has-live-banner');
+      banner.style.backgroundColor = '';
+      bannerImage.hidden = false;
     }
     if (typeof user.bio === 'string') document.querySelector('.dc-bio').textContent = user.bio;
   }
